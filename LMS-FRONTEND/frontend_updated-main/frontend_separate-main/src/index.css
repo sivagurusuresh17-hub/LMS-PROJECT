@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Learning Management System Design System */
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 250 20% 99%;
+    --foreground: 225 15% 15%;
+
+    /* Card system */
+    --card: 0 0% 100%;
+    --card-foreground: 225 15% 15%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 15% 15%;
+
+    /* Primary brand - Modern blue */
+    --primary: 215 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 215 85% 45%;
+    --primary-light: 215 85% 95%;
+
+    /* Secondary - Elegant purple */
+    --secondary: 250 25% 95%;
+    --secondary-foreground: 225 15% 15%;
+
+    /* Success - Modern green */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 76% 96%;
+
+    /* Warning - Vibrant orange */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 38 92% 96%;
+
+    /* Muted tones */
+    --muted: 225 15% 96%;
+    --muted-foreground: 225 15% 45%;
+
+    /* Accent */
+    --accent: 250 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and input */
+    --border: 225 15% 90%;
+    --input: 225 15% 90%;
+    --ring: 215 85% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(215 85% 55%), hsl(250 85% 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(225 15% 96%), hsl(250 25% 95%));
+    --gradient-hero: linear-gradient(135deg, hsl(215 85% 55%) 0%, hsl(250 85% 60%) 50%, hsl(280 85% 65%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 6px -1px hsl(225 15% 15% / 0.1), 0 2px 4px -1px hsl(225 15% 15% / 0.06);
+    --shadow-elevated: 0 10px 25px -3px hsl(225 15% 15% / 0.1), 0 4px 6px -2px hsl(225 15% 15% / 0.05);
+    --shadow-primary: 0 10px 25px -3px hsl(215 85% 55% / 0.3);
+
+    --radius: 12px;
+
+    /* Sidebar for dashboard */
+    --sidebar-background: hsl(var(--card));
+    --sidebar-foreground: hsl(var(--muted-foreground));
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: hsl(var(--muted));
+    --sidebar-accent-foreground: hsl(var(--foreground));
+    --sidebar-border: hsl(var(--border));
+    --sidebar-ring: hsl(var(--ring));
+  }
+
+  .dark {
+    --background: 225 15% 8%;
+    --foreground: 225 15% 95%;
+
+    --card: 225 15% 10%;
+    --card-foreground: 225 15% 95%;
+
+    --popover: 225 15% 10%;
+    --popover-foreground: 225 15% 95%;
+
+    --primary: 215 85% 65%;
+    --primary-foreground: 225 15% 8%;
+    --primary-hover: 215 85% 55%;
+    --primary-light: 215 85% 15%;
+
+    --secondary: 225 15% 15%;
+    --secondary-foreground: 225 15% 95%;
+
+    --success: 142 76% 46%;
+    --success-foreground: 225 15% 8%;
+    --success-light: 142 76% 15%;
+
+    --warning: 38 92% 60%;
+    --warning-foreground: 225 15% 8%;
+    --warning-light: 38 92% 15%;
+
+    --muted: 225 15% 15%;
+    --muted-foreground: 225 15% 65%;
+
+    --accent: 250 85% 70%;
+    --accent-foreground: 225 15% 8%;
+
+    --destructive: 0 84% 70%;
+    --destructive-foreground: 225 15% 8%;
+
+    --border: 225 15% 20%;
+    --input: 225 15% 20%;
+    --ring: 215 85% 65%;
+
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(215 85% 65%), hsl(250 85% 70%));
+    --gradient-secondary: linear-gradient(135deg, hsl(225 15% 15%), hsl(225 15% 20%));
+    --gradient-hero: linear-gradient(135deg, hsl(215 85% 65%) 0%, hsl(250 85% 70%) 50%, hsl(280 85% 75%) 100%);
+
+    /* Dark shadows */
+    --shadow-card: 0 4px 6px -1px hsl(225 15% 5% / 0.3), 0 2px 4px -1px hsl(225 15% 5% / 0.2);
+    --shadow-elevated: 0 10px 25px -3px hsl(225 15% 5% / 0.4), 0 4px 6px -2px hsl(225 15% 5% / 0.2);
+    --shadow-primary: 0 10px 25px -3px hsl(215 85% 65% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Hero section styles */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-elevated hover:-translate-y-1;
+  }
+
+  /* Button variants */
+  .btn-hero {
+    @apply bg-white/10 text-white border border-white/20 hover:bg-white/20 backdrop-blur-sm;
+  }
+
+  .btn-success {
+    @apply bg-success text-success-foreground hover:bg-success/90;
+  }
+
+  .btn-warning {
+    @apply bg-warning text-warning-foreground hover:bg-warning/90;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
